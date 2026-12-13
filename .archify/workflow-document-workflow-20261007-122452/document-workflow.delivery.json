@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ecd63e71-eb62-42e2-82d6-16b1cf1ffffe",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "<repo>\\.archify\\workflow-document-workflow-20261007-122452\\candidate.json",
+  "output": "<repo>\\.archify\\workflow-document-workflow-20261007-122452\\document-workflow.html",
+  "specification": {
+    "sha256": "51cb44aefb496b7699135b76fdfd0a227ad691410a96df8d20bfe4fe0c81e334",
+    "bytes": 8988
+  },
+  "artifact": {
+    "sha256": "e54f1603ec4e557b31dcbc3597482ddd5c88839ab02d50dba8f726fa59c4c638",
+    "bytes": 766707
+  }
+}

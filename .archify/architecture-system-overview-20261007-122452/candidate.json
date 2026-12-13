@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "DocPilot: system architecture",
+    "output": ".archify/architecture-system-overview-20261007-122452/system-overview.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/DCGUY009/Enterprise-Documentation-Assistant.git",
+      "revision": "a622f0b3b42d8f867b5f9f227822b02c427692d3",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "docpilot",
+      "type": "frontend",
+      "label": "DocPilot browser UI",
+      "sublabel": "Jobs, review, editor, exports",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        240,
+        88
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 9,
+          "end_line": 28,
+          "label": "Primary UI and user workflow"
+        }
+      ],
+      "tag": "Human screenshot review"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI + document jobs",
+      "sublabel": "Plan, author, revise, export",
+      "pos": [
+        460,
+        100
+      ],
+      "size": [
+        280,
+        106
+      ],
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 163,
+          "end_line": 221,
+          "label": "Upload and in-process planning"
+        },
+        {
+          "path": "backend/app/main.py",
+          "line": 395,
+          "end_line": 649,
+          "label": "Review gates, SSE and export"
+        },
+        {
+          "path": "backend/app/main.py",
+          "line": 665,
+          "end_line": 985,
+          "label": "Planning, authoring and revision"
+        }
+      ],
+      "tag": "Single process / BackgroundTasks"
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite job state",
+      "sublabel": "Plans, markers, drafts, history",
+      "pos": [
+        910,
+        100
+      ],
+      "size": [
+        240,
+        88
+      ],
+      "sources": [
+        {
+          "path": "backend/app/db.py",
+          "line": 18,
+          "end_line": 100,
+          "label": "SQLite connections and schema"
+        },
+        {
+          "path": "backend/app/db.py",
+          "line": 186,
+          "end_line": 194,
+          "label": "Project state writes"
+        }
+      ],
+      "tag": "app.sqlite3"
+    },
+    {
+      "id": "preferences",
+      "type": "database",
+      "label": "Browser storage",
+      "sublabel": "Profile, defaults, templates",
+      "pos": [
+        40,
+        385
+      ],
+      "size": [
+        240,
+        88
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "end_line": 13,
+          "label": "Browser-local settings and templates"
+        }
+      ],
+      "tag": "localStorage"
+    },
+    {
+      "id": "provider",
+      "type": "backend",
+      "label": "LLM provider adapter",
+      "sublabel": "Mock / OpenAI / Azure OpenAI",
+      "pos": [
+        480,
+        385
+      ],
+      "size": [
+        240,
+        88
+      ],
+      "sources": [
+        {
+          "path": "backend/app/llm/providers.py",
+          "line": 436,
+          "end_line": 540,
+          "label": "Planning and authoring dispatch"
+        },
+        {
+          "path": "backend/app/llm/providers.py",
+          "line": 807,
+          "end_line": 851,
+          "label": "Cloud clients and provider choice"
+        }
+      ],
+      "tag": "Cloud calls only if configured"
+    },
+    {
+      "id": "files",
+      "type": "database",
+      "label": "Project files",
+      "sublabel": "Uploads, screenshots, DOCX, PDF",
+      "pos": [
+        910,
+        385
+      ],
+      "size": [
+        240,
+        88
+      ],
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 174,
+          "end_line": 187,
+          "label": "Persist original uploads"
+        },
+        {
+          "path": "backend/app/main.py",
+          "line": 587,
+          "end_line": 616,
+          "label": "Generate exported documents"
+        },
+        {
+          "path": "backend/app/main.py",
+          "line": 761,
+          "end_line": 775,
+          "label": "Extract one frame per marker"
+        }
+      ],
+      "tag": "APP_DATA_DIR/projects"
+    }
+  ],
+  "connections": [
+    {
+      "id": "ui-api",
+      "from": "docpilot",
+      "to": "api",
+      "variant": "emphasis",
+      "label": "REST / SSE"
+    },
+    {
+      "id": "ui-preferences",
+      "from": "docpilot",
+      "to": "preferences",
+      "label": "Read / write"
+    },
+    {
+      "id": "api-sqlite",
+      "from": "api",
+      "to": "sqlite",
+      "label": "Read / write"
+    },
+    {
+      "id": "api-provider",
+      "from": "api",
+      "to": "provider",
+      "label": "Text + reviewed plan"
+    },
+    {
+      "id": "api-files",
+      "from": "api",
+      "to": "files",
+      "label": "Read / write"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Human control",
+      "items": [
+        "Every proposed marker must be resolved before authoring.",
+        "Approved markers must have an available screenshot."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Inside the backend",
+      "items": [
+        "ffmpeg captures frames; python-docx builds Word files.",
+        "LibreOffice converts DOCX to PDF. Jobs share the API process."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Progress and providers",
+      "items": [
+        "The UI polls job state and subscribes to writing SSE.",
+        "Default mock mode is local. The normal plan uses text, not images."
+      ]
+    }
+  ]
+}

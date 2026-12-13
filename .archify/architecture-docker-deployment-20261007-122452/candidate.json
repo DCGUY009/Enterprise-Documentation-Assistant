@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "DocPilot: Docker deployment",
+    "output": ".archify/architecture-docker-deployment-20261007-122452/docker-deployment.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/DCGUY009/Enterprise-Documentation-Assistant.git",
+      "revision": "a622f0b3b42d8f867b5f9f227822b02c427692d3",
+      "link_mode": "local-only"
+    }
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "external",
+      "label": "Browser",
+      "sublabel": "DocPilot at host port 3000",
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        240,
+        88
+      ],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 103,
+          "end_line": 117,
+          "label": "Browser access and same-origin proxy"
+        }
+      ]
+    },
+    {
+      "id": "nginx",
+      "type": "frontend",
+      "label": "frontend: nginx",
+      "sublabel": "React bundle + API proxy",
+      "pos": [
+        465,
+        100
+      ],
+      "size": [
+        270,
+        88
+      ],
+      "sources": [
+        {
+          "path": "docker-compose.yml",
+          "line": 21,
+          "end_line": 28,
+          "label": "Primary frontend container"
+        },
+        {
+          "path": "README.md",
+          "line": 113,
+          "end_line": 117,
+          "label": "nginx to backend proxy"
+        }
+      ],
+      "tag": "Host 3000 -> container 80"
+    },
+    {
+      "id": "legacy",
+      "type": "frontend",
+      "label": "frontend-legacy: Next.js",
+      "sublabel": "Optional alternate UI",
+      "pos": [
+        40,
+        405
+      ],
+      "size": [
+        260,
+        88
+      ],
+      "sources": [
+        {
+          "path": "docker-compose.yml",
+          "line": 30,
+          "end_line": 45,
+          "label": "Legacy profile and ports"
+        },
+        {
+          "path": "frontend/next.config.mjs",
+          "line": 2,
+          "end_line": 24,
+          "label": "Same-origin backend rewrite"
+        }
+      ],
+      "tag": "Profile legacy / host 3001"
+    },
+    {
+      "id": "backend",
+      "type": "backend",
+      "label": "backend: FastAPI",
+      "sublabel": "Python + ffmpeg + LibreOffice",
+      "pos": [
+        465,
+        405
+      ],
+      "size": [
+        270,
+        100
+      ],
+      "sources": [
+        {
+          "path": "backend/Dockerfile",
+          "line": 1,
+          "end_line": 19,
+          "label": "Backend runtime and local binaries"
+        },
+        {
+          "path": "docker-compose.yml",
+          "line": 2,
+          "end_line": 19,
+          "label": "Backend environment and storage"
+        }
+      ],
+      "tag": "Uvicorn :8000 / one process"
+    },
+    {
+      "id": "volume",
+      "type": "database",
+      "label": "backend-data volume",
+      "sublabel": "/data/app.sqlite3 + projects/",
+      "pos": [
+        925,
+        405
+      ],
+      "size": [
+        240,
+        88
+      ],
+      "sources": [
+        {
+          "path": "docker-compose.yml",
+          "line": 18,
+          "end_line": 19,
+          "label": "Named volume mount"
+        },
+        {
+          "path": "backend/app/config.py",
+          "line": 9,
+          "end_line": 13,
+          "label": "Database and project paths"
+        }
+      ],
+      "tag": "Persistent local files"
+    },
+    {
+      "id": "cloud",
+      "type": "cloud",
+      "label": "OpenAI / Azure OpenAI",
+      "sublabel": "Optional configured service",
+      "pos": [
+        480,
+        695
+      ],
+      "size": [
+        240,
+        88
+      ],
+      "sources": [
+        {
+          "path": "backend/app/llm/providers.py",
+          "line": 807,
+          "end_line": 851,
+          "label": "Cloud SDK clients and local mock"
+        },
+        {
+          "path": "docker-compose.yml",
+          "line": 8,
+          "end_line": 15,
+          "label": "Provider configuration"
+        }
+      ],
+      "tag": "Default provider: local mock"
+    }
+  ],
+  "connections": [
+    {
+      "id": "browser-primary",
+      "from": "browser",
+      "to": "nginx",
+      "variant": "emphasis",
+      "label": "HTTP :3000"
+    },
+    {
+      "id": "proxy-primary",
+      "from": "nginx",
+      "to": "backend",
+      "variant": "emphasis",
+      "label": "/api/backend -> :8000"
+    },
+    {
+      "id": "browser-legacy",
+      "from": "browser",
+      "to": "legacy",
+      "variant": "dashed",
+      "label": "Opt-in :3001"
+    },
+    {
+      "id": "proxy-legacy",
+      "from": "legacy",
+      "to": "backend",
+      "variant": "dashed",
+      "label": "/api/backend"
+    },
+    {
+      "id": "backend-data",
+      "from": "backend",
+      "to": "volume",
+      "label": "Mount /data"
+    },
+    {
+      "id": "backend-cloud",
+      "from": "backend",
+      "to": "cloud",
+      "variant": "dashed",
+      "label": "If cloud configured"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Deployment wiring",
+      "items": [
+        "Compose connects frontend to backend by service name.",
+        "Host port 8000 also exposes the API and diagnostics directly."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Local runtime",
+      "items": [
+        "Media capture and document conversion run in the backend container.",
+        "Background tasks and SSE channels live in one Uvicorn process."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Native development",
+      "items": [
+        "Vite at port 3000 replaces nginx and proxies /api/backend.",
+        "SQLite and files use APP_DATA_DIR; default is backend/data."
+      ]
+    }
+  ]
+}

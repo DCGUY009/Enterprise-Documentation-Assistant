@@ -1,0 +1,63 @@
+{
+  "archifyVersion": "3.0.1",
+  "generatedAt": "2026-10-07T12:32:56.200Z",
+  "diagrams": [
+    {
+      "name": "System overview",
+      "type": "architecture",
+      "ok": true,
+      "candidate": ".archify/architecture-system-overview-20261007-122452/candidate.json",
+      "output": ".archify/architecture-system-overview-20261007-122452/system-overview.html",
+      "specificationSha256": "2419157f2098fd008a21ff8e1dd8ffe1706d0b35cf71b2631495b7d1e2929d08",
+      "artifactSha256": "87396fd2771be3db1d278ba41018942a643916f3822415bc42bc808311c14e93",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "receipt": ".archify/architecture-system-overview-20261007-122452/checks/20261007T123256199Z-13056/system-overview.finalize.json",
+      "browserReceipt": ".archify/architecture-system-overview-20261007-122452/checks/20261007T123256199Z-13056/system-overview.browser-check.json",
+      "visualReview": "not-requested"
+    },
+    {
+      "name": "Docker deployment",
+      "type": "architecture",
+      "ok": true,
+      "candidate": ".archify/architecture-docker-deployment-20261007-122452/candidate.json",
+      "output": ".archify/architecture-docker-deployment-20261007-122452/docker-deployment.html",
+      "specificationSha256": "590a0cb16ff3178b58ee135fbbed30e88b2219e349ed247f3497e10c69023fd8",
+      "artifactSha256": "c3d35ef9789d2af0c6769364db3ed9d54b67b27d89ea4cc81d9d5369a2c4eca6",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "receipt": ".archify/architecture-docker-deployment-20261007-122452/checks/20261007T123256199Z-13056/docker-deployment.finalize.json",
+      "browserReceipt": ".archify/architecture-docker-deployment-20261007-122452/checks/20261007T123256199Z-13056/docker-deployment.browser-check.json",
+      "visualReview": "not-requested"
+    },
+    {
+      "name": "Document workflow",
+      "type": "workflow",
+      "ok": true,
+      "candidate": ".archify/workflow-document-workflow-20261007-122452/candidate.json",
+      "output": ".archify/workflow-document-workflow-20261007-122452/document-workflow.html",
+      "specificationSha256": "51cb44aefb496b7699135b76fdfd0a227ad691410a96df8d20bfe4fe0c81e334",
+      "artifactSha256": "e54f1603ec4e557b31dcbc3597482ddd5c88839ab02d50dba8f726fa59c4c638",
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "receipt": ".archify/workflow-document-workflow-20261007-122452/checks/20261007T123256199Z-13056/document-workflow.finalize.json",
+      "browserReceipt": ".archify/workflow-document-workflow-20261007-122452/checks/20261007T123256199Z-13056/document-workflow.browser-check.json",
+      "visualReview": "not-requested"
+    }
+  ]
+}

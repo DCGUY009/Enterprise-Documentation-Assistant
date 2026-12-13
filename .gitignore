@@ -1,0 +1,22 @@
+backend/data/
+backend/.venv/
+backend/.pytest_cache/
+backend/**/__pycache__/
+backend/**/*.pyc
+frontend/.next/
+frontend/node_modules/
+*.tsbuildinfo
+*.log
+.env
+.tmp/
+.test-tmp*/
+backend/.test-tmp*/
+Recordings/
+.venv/
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Generated documents
+PDFs/

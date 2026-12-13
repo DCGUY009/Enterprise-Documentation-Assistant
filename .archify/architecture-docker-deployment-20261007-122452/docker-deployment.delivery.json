@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8cfe87aa-9e68-4b00-a30a-ceea4de3fa94",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "<repo>\\.archify\\architecture-docker-deployment-20261007-122452\\candidate.json",
+  "output": "<repo>\\.archify\\architecture-docker-deployment-20261007-122452\\docker-deployment.html",
+  "specification": {
+    "sha256": "590a0cb16ff3178b58ee135fbbed30e88b2219e349ed247f3497e10c69023fd8",
+    "bytes": 5919
+  },
+  "artifact": {
+    "sha256": "c3d35ef9789d2af0c6769364db3ed9d54b67b27d89ea4cc81d9d5369a2c4eca6",
+    "bytes": 757767
+  }
+}

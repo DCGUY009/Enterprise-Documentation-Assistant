@@ -1,0 +1,14 @@
+[
+  {
+    "name": "System overview",
+    "candidate": ".archify/architecture-system-overview-20261007-122452/candidate.json"
+  },
+  {
+    "name": "Docker deployment",
+    "candidate": ".archify/architecture-docker-deployment-20261007-122452/candidate.json"
+  },
+  {
+    "name": "Document workflow",
+    "candidate": ".archify/workflow-document-workflow-20261007-122452/candidate.json"
+  }
+]

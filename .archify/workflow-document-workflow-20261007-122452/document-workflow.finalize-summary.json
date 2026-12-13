@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "<repo>\\.archify\\workflow-document-workflow-20261007-122452\\candidate.json",
+    "sha256": "f9dabeface45eabdd79dbb3b5d107c7f18c0f92f060315a7a7a57717d0b17a2b",
+    "bytes": 8727
+  },
+  "artifact": {
+    "path": "<repo>\\.archify\\workflow-document-workflow-20261007-122452\\document-workflow.html",
+    "sha256": "ebed8d0c0caf41cf24b9f03fd58d3ca67d27c09bfc0373d3851631416d3c4fa0",
+    "bytes": 766678
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "<repo>\\.archify\\workflow-document-workflow-20261007-122452\\document-workflow.finalize.json",
+    "summaryReceipt": "<repo>\\.archify\\workflow-document-workflow-20261007-122452\\document-workflow.finalize-summary.json",
+    "browserCheckReceipt": "<repo>\\.archify\\workflow-document-workflow-20261007-122452\\document-workflow.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.0.1",
+    "availableVersion": "3.0.1",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-07T12:27:06.843Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3971,
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 3
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "capture-review",
+            "from": "capture",
+            "to": "review",
+            "label": "Plan ready",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "bends": 3,
+          "stretch": 1.316
+        },
+        {
+          "relationship": {
+            "id": "plan-capture",
+            "from": "plan",
+            "to": "capture",
+            "label": "",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "bends": 3,
+          "stretch": 1.304
+        },
+        {
+          "relationship": {
+            "id": "upload-plan",
+            "from": "upload",
+            "to": "plan",
+            "label": "Analyze",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "bends": 3,
+          "stretch": 1.316
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "capture → review needs 3 bends: move node capture or review so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "plan → capture needs 3 bends: move node plan or capture so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "upload → plan needs 3 bends: move node upload or plan so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

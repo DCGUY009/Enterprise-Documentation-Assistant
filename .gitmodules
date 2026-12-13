@@ -1,0 +1,3 @@
+[submodule "doc-assist-frontend"]
+	path = doc-assist-frontend
+	url = https://github.com/DCGUY009/Enterprise-Documentation-Assist-Frontend.git

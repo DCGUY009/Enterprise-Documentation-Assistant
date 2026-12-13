@@ -1,0 +1,48 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      APP_DATA_DIR: /data
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_PLANNING_MODEL: ${OPENAI_PLANNING_MODEL:-gpt-5.6-luna}
+      OPENAI_AUTHORING_MODEL: ${OPENAI_AUTHORING_MODEL:-gpt-5.6-terra}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend-data:/data
+
+  # DocPilot UI (doc-assist-frontend submodule) — the primary frontend.
+  frontend:
+    build:
+      context: ./doc-assist-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  # Legacy Next.js UI — kept for reference. Start it explicitly with:
+  #   docker compose --profile legacy up --build frontend-legacy
+  frontend-legacy:
+    profiles: ["legacy"]
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: /api/backend
+        BACKEND_INTERNAL_URL: http://backend:8000
+        PROXY_UPLOAD_MAX_BODY_SIZE: ${PROXY_UPLOAD_MAX_BODY_SIZE:-2gb}
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend
+
+volumes:
+  backend-data:

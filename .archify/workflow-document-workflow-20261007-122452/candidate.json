@@ -1,0 +1,389 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "DocPilot: recording to documentation",
+    "output": ".archify/workflow-document-workflow-20261007-122452/document-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/DCGUY009/Enterprise-Documentation-Assistant.git",
+      "revision": "a622f0b3b42d8f867b5f9f227822b02c427692d3",
+      "link_mode": "local-only"
+    },
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "User interface"
+        },
+        "backend": {
+          "label": "Backend"
+        },
+        "security": {
+          "label": "Review gate"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "intake",
+      "label": "Source upload"
+    },
+    {
+      "id": "planning",
+      "label": "Transcript planning and frames"
+    },
+    {
+      "id": "review",
+      "label": "Human marker review"
+    },
+    {
+      "id": "draft",
+      "label": "Authoring and editing"
+    },
+    {
+      "id": "export",
+      "label": "Document export"
+    }
+  ],
+  "mainPath": [
+    "upload",
+    "plan",
+    "capture",
+    "review",
+    "gate",
+    "author",
+    "edit",
+    "export",
+    "download"
+  ],
+  "nodes": [
+    {
+      "id": "upload",
+      "lane": "intake",
+      "col": 0,
+      "type": "frontend",
+      "label": "Upload recording",
+      "sublabel": "Transcript + purpose",
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 163,
+          "end_line": 204,
+          "label": "Upload API persists source files"
+        }
+      ],
+      "width": 156,
+      "height": 64
+    },
+    {
+      "id": "plan",
+      "lane": "planning",
+      "col": 0,
+      "type": "backend",
+      "label": "Plan document",
+      "sublabel": "Transcript-only provider",
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 665,
+          "end_line": 715,
+          "label": "Background planning call"
+        }
+      ],
+      "width": 156,
+      "height": 64
+    },
+    {
+      "id": "capture",
+      "lane": "planning",
+      "col": 1,
+      "type": "backend",
+      "label": "Capture frames",
+      "sublabel": "One per proposed marker",
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 761,
+          "end_line": 817,
+          "label": "ffmpeg frame extraction"
+        }
+      ],
+      "width": 156,
+      "height": 64
+    },
+    {
+      "id": "review",
+      "lane": "review",
+      "col": 1,
+      "type": "frontend",
+      "label": "Review moments",
+      "sublabel": "Approve, move or remove",
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 227,
+          "end_line": 393,
+          "label": "Candidate review and recapture"
+        }
+      ],
+      "width": 156,
+      "height": 64
+    },
+    {
+      "id": "gate",
+      "lane": "review",
+      "col": 2,
+      "type": "security",
+      "label": "Ready to author?",
+      "sublabel": "Resolved + frames exist",
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 395,
+          "end_line": 419,
+          "label": "Authoring preconditions"
+        },
+        {
+          "path": "backend/app/main.py",
+          "line": 2163,
+          "end_line": 2189,
+          "label": "Resolved and available markers"
+        }
+      ],
+      "width": 156,
+      "height": 64,
+      "tag": "Approved frames must exist"
+    },
+    {
+      "id": "blocked",
+      "lane": "review",
+      "col": 3,
+      "type": "security",
+      "label": "Review required",
+      "sublabel": "Unresolved / missing frame",
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 2163,
+          "end_line": 2189,
+          "label": "HTTP 409 review gate"
+        }
+      ],
+      "width": 156,
+      "height": 64
+    },
+    {
+      "id": "author",
+      "lane": "draft",
+      "col": 2,
+      "type": "backend",
+      "label": "Author document",
+      "sublabel": "Reviewed plan + transcript",
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 875,
+          "end_line": 934,
+          "label": "Author prose and persist draft"
+        }
+      ],
+      "width": 156,
+      "height": 64
+    },
+    {
+      "id": "edit",
+      "lane": "draft",
+      "col": 3,
+      "type": "frontend",
+      "label": "Edit draft",
+      "sublabel": "Human edits and review",
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 439,
+          "end_line": 496,
+          "label": "Persist manual edits"
+        }
+      ],
+      "width": 156,
+      "height": 64
+    },
+    {
+      "id": "revise",
+      "lane": "draft",
+      "col": 4,
+      "type": "backend",
+      "label": "AI revision",
+      "sublabel": "Scoped user instruction",
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 499,
+          "end_line": 524,
+          "label": "Revision request"
+        },
+        {
+          "path": "backend/app/main.py",
+          "line": 937,
+          "end_line": 985,
+          "label": "Revision job"
+        }
+      ],
+      "width": 156,
+      "height": 64
+    },
+    {
+      "id": "export",
+      "lane": "export",
+      "col": 3,
+      "type": "backend",
+      "label": "Build DOCX + PDF",
+      "sublabel": "python-docx + LibreOffice",
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 560,
+          "end_line": 634,
+          "label": "Export validation and file generation"
+        }
+      ],
+      "width": 156,
+      "height": 64,
+      "tag": "Current reviewed draft"
+    },
+    {
+      "id": "download",
+      "lane": "export",
+      "col": 4,
+      "type": "frontend",
+      "label": "Download files",
+      "sublabel": "Word and PDF",
+      "sources": [
+        {
+          "path": "backend/app/main.py",
+          "line": 648,
+          "end_line": 662,
+          "label": "File download responses"
+        }
+      ],
+      "width": 156,
+      "height": 64
+    }
+  ],
+  "edges": [
+    {
+      "id": "upload-plan",
+      "from": "upload",
+      "to": "plan",
+      "role": "async",
+      "label": "Analyze"
+    },
+    {
+      "id": "plan-capture",
+      "from": "plan",
+      "to": "capture"
+    },
+    {
+      "id": "capture-review",
+      "from": "capture",
+      "to": "review",
+      "label": "Plan ready"
+    },
+    {
+      "id": "review-gate",
+      "from": "review",
+      "to": "gate",
+      "label": "Create draft"
+    },
+    {
+      "id": "gate-author",
+      "from": "gate",
+      "to": "author",
+      "variant": "emphasis",
+      "label": "Ready"
+    },
+    {
+      "id": "gate-blocked",
+      "from": "gate",
+      "to": "blocked",
+      "role": "error",
+      "variant": "security",
+      "label": "Not ready"
+    },
+    {
+      "id": "blocked-review",
+      "from": "blocked",
+      "to": "review",
+      "role": "return",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "top",
+      "label": "Resolve markers",
+      "route": "up-channel"
+    },
+    {
+      "id": "author-edit",
+      "from": "author",
+      "to": "edit",
+      "label": "Draft ready"
+    },
+    {
+      "id": "edit-revise",
+      "from": "edit",
+      "to": "revise",
+      "role": "branch",
+      "label": "Request change"
+    },
+    {
+      "id": "revise-edit",
+      "from": "revise",
+      "to": "edit",
+      "role": "return",
+      "variant": "dashed",
+      "route": "up-channel",
+      "fromSide": "top",
+      "toSide": "top",
+      "label": "Updated draft"
+    },
+    {
+      "id": "edit-export",
+      "from": "edit",
+      "to": "export",
+      "label": "Export"
+    },
+    {
+      "id": "export-download",
+      "from": "export",
+      "to": "download",
+      "label": "Complete"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Evidence and approval",
+      "items": [
+        "The default path never sends screenshot pixels to the model.",
+        "Marker changes invalidate the draft and its prior exports."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Progress and persistence",
+      "items": [
+        "Planning, authoring and revision use in-process background tasks.",
+        "SQLite retains job state. SSE streams writing when supported; the UI also polls."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Recovery",
+      "items": [
+        "Authoring failures return to plan review; revision failures retain the draft.",
+        "Export failure restores the previous status and export paths."
+      ]
+    }
+  ]
+}

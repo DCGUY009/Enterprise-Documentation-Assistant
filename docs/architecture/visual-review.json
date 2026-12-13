@@ -1,0 +1,36 @@
+{
+  "reviewedOn": "2026-10-07",
+  "reviewer": "Codex image inspection",
+  "scope": "Rendered READ/Still view: source badges, labels, node fit and arrow routes. Interactive export and search actions were not manually exercised.",
+  "inspectedViews": [
+    { "width": 1440, "height": 900, "theme": "light" },
+    { "width": 2048, "height": 1320, "theme": "dark" }
+  ],
+  "captureLocationNote": "Capture evidence is local scratch output in the ignored .tmp directory; regenerate visual-check captures if that directory has been removed.",
+  "diagrams": [
+    {
+      "name": "System overview",
+      "artifactSha256": "87396fd2771be3db1d278ba41018942a643916f3822415bc42bc808311c14e93",
+      "visualReview": "passed",
+      "correctionRounds": 0,
+      "captureReceipt": ".tmp/archify-visuals/system-final/system-overview.visual-check.json",
+      "observations": "Node text fits; persistence and provider branches are distinct with clear arrow endpoints. Both inspected themes are readable."
+    },
+    {
+      "name": "Docker deployment",
+      "artifactSha256": "c3d35ef9789d2af0c6769364db3ed9d54b67b27d89ea4cc81d9d5369a2c4eca6",
+      "visualReview": "passed",
+      "correctionRounds": 0,
+      "captureReceipt": ".tmp/archify-visuals/deployment-final/docker-deployment.visual-check.json",
+      "observations": "Primary, optional legacy, storage and optional cloud paths are distinguishable. Labels fit. Supporting cards use page scrolling below the diagram."
+    },
+    {
+      "name": "Document workflow",
+      "artifactSha256": "e54f1603ec4e557b31dcbc3597482ddd5c88839ab02d50dba8f726fa59c4c638",
+      "visualReview": "passed",
+      "correctionRounds": 1,
+      "captureReceipt": ".tmp/archify-visuals/workflow-review-2/document-workflow.visual-check.json",
+      "observations": "Review gate explicitly requires resolved markers and existing frames. Rejection and AI revision loops are visible. Three automatic detours remain between upload, planning, capture and review; their arrow directions can be followed. Supporting cards use page scrolling."
+    }
+  ]
+}
